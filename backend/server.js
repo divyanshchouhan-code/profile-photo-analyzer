@@ -410,9 +410,9 @@ app.use((error, _req, res, _next) => {
   res.status(status).json({ error: message });
 });
 
-app.listen(PORT, () => {
-  console.log(`DatePe API running at http://localhost:${PORT}`);
-  if (!ai) console.warn("GEMINI_API_KEY is not configured. Add it to backend/.env.");
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`DatePe API running on port ${PORT}`);
+  if (!ai) console.warn("GEMINI_API_KEY is not configured.");
 });
 
 
